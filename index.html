@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>亚马逊FBA发货全流程SOP</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: rgba(255,255,255,0.95); 
+            border-radius: 20px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header { 
+            background: linear-gradient(135deg, #232526 0%, #414345 100%); 
+            color: white; 
+            padding: 30px; 
+            text-align: center; 
+            position: relative;
+        }
+        .header::after {
+            content: '📦';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            opacity: 0.3;
+        }
+        .timeline { 
+            position: relative; 
+            padding: 40px 20px; 
+            max-width: 800px; 
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+        .step {
+            position: relative;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .step:nth-child(odd) { flex-direction: row-reverse; }
+        .step-content {
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 5px solid;
+        }
+        .step:nth-child(odd) .step-content { border-left: none; border-right: 5px solid; text-align: right; }
+        .step-content:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+        .step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 4px solid #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 10;
+            font-size: 14px;
+        }
+        .type-amazon { border-color: #ff9900 !important; }
+        .type-erp { border-color: #00a8e8 !important; }
+        .type-decision { border-color: #e74c3c !important; background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%) !important; }
+        
+        .step-title {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .step-desc {
+            font-size: 0.95em;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        
+        .tag { 
+            display: inline-block; 
+            padding: 4px 12px; 
+            border-radius: 15px; 
+            font-size: 0.75em; 
+            margin-top: 8px;
+            color: white;
+            font-weight: 600;
+        }
+        .tag-amazon { background: #ff9900; }
+        .tag-erp { background: #00a8e8; }
+        .tag-decision { background: #e74c3c; }
+        
+        .phase-divider { text-align: center; margin: 40px 0; position: relative; }
+        .phase-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #667eea, transparent);
+        }
+        .phase-label { display: inline-block; background: #667eea; color: white; padding: 12px 35px; border-radius: 25px; font-weight: bold; position: relative; z-index: 1; box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+        
+        .step-16-special { flex-direction: row !important; }
+        .step-16-special .step-content {
+            margin-left: 55%;
+            margin-right: 0;
+            text-align: left;
+            border-right: none;
+            border-left: 5px solid #00a8e8;
+            background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+        }
+        
+        .tools-container {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .tools-title {
+            font-size: 0.85em;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .sop-card, .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sop-card::before, .tool-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+        .sop-card::before { background: #00D26A; }
+        .tool-card::before { background: #7B68EE; }
+        
+        .sop-card:hover, .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .sop-card:hover { border-color: #00D26A; background: linear-gradient(to right, #f0fff4, white); }
+        .tool-card:hover { border-color: #7B68EE; background: linear-gradient(to right, #f3f0ff, white); }
+        
+        .card-icon {
+            font-size: 24px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .sop-card .card-icon { background: #e6f7ef; }
+        .tool-card .card-icon { background: #f0edff; }
+        
+        .card-content { flex: 1; min-width: 0; }
+        .card-title {
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+            color: #2c3e50;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .card-desc { font-size: 0.75em; color: #888; line-height: 1.3; }
+        
+        /* 提取码标签样式 */
+        .pwd-tag {
+            background: #ff6b6b;
+            color: white;
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+        
+        .card-arrow { font-size: 18px; color: #ccc; transition: all 0.3s; flex-shrink: 0; }
+        .sop-card:hover .card-arrow { color: #00D26A; transform: translateX(3px); }
+        .tool-card:hover .card-arrow { color: #7B68EE; transform: translateX(3px); }
+        
+        .highlight-text {
+            background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #d63031;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before { left: 30px; }
+            .step-content { 
+                width: calc(100% - 80px); 
+                margin-left: 80px !important; 
+                margin-right: 0 !important;
+                text-align: left !important; 
+                border-right: none !important; 
+                border-left: 5px solid !important; 
+            }
+            .step:nth-child(odd) .step-content { border-right: none !important; border-left: 5px solid !important; }
+            .step-number { left: 30px; }
+            .step-16-special .step-content { margin-left: 80px !important; }
+            .step-title { font-size: 1.15em; }
+        }
+        
+        .footer-notice {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 0.85em;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚢 亚马逊FBA发货全流程 SOP</h1>
+            <p style="margin-top: 10px; opacity: 0.9;">标准操作流程指南 | 含自动化工具</p>
+        </div>
+        
+        <div class="timeline">
+            <!-- 步骤1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 点击左上角【菜单】\n2. 选择【目录】\n3. 点击【管理所有库存】\n4. 勾选需要发货的子ASIN\n\n⚠️ 注意：务必选择子ASIN，不是父ASIN！')">
+                    <div class="step-title">📋 进入管理库存</div>
+                    <div class="step-desc">亚马逊后台 → 目录 → 管理所有库存 → 勾选子ASIN</div>
+                    <span class="tag tag-amazon">亚马逊后台</span>
+                </div>
+            </div>
+            
+            <!-- 步骤2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 在库存列表下方找到【选择组操作】下拉菜单\n2. 选择【发/补货】\n3. 系统将跳转至货件创建页面')">
+                    <div class="step-title">📤 选择发/补货</div>
+                    <div class="step-desc">点击下方"选择组操作" → 点击"发/补货"</div>
+                    <span class="tag tag-amazon">批量操作</span>
+                </div>
+            </div>
+            
+            <!-- 步骤3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 选择已有的发货地址，或添加新地址\n2. 确认地址信息准确无误\n\n⚠️ 地址影响：\n• 运费计算\n• 仓库分配\n• 物流时效')">
+                    <div class="step-title">📍 选择并确认发货地址</div>
+                    <div class="step-desc">选择并确认发货地址（首次需添加新地址）</div>
+                    <span class="tag tag-amazon">地址设置</span>
+                </div>
+            </div>
+            
+            <!-- 步骤4 -->
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 点击【创建新的包装模板】\n2. 填写：\n   - 产品尺寸（长×宽×高）\n   - 产品重量\n   - 包装类型\n3. 保存模板（同一ASIN下次可直接调用）')">
+                    <div class="step-title">📦 填写包装模板</div>
+                    <div class="step-desc">每个ASIN填写一次包装信息（尺寸、重量）</div>
+                    <span class="tag tag-amazon">模板设置</span>
+                </div>
+            </div>
+            
+            <!-- 步骤5 -->
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 填写本次发货的总箱数\n2. 确认每箱内的产品数量\n3. 点击【准备发货】')">
+                    <div class="step-title">🔢 填写箱数并准备</div>
+                    <div class="step-desc">填写发货箱数，点击"准备发货"</div>
+                    <span class="tag tag-amazon">数量确认</span>
+                </div>
+            </div>
+            
+            <!-- 步骤6 -->
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 点击【请核对准备运送的SKU】\n2. 仔细核对：\n   - SKU编码\n   - 产品名称\n   - 数量')">
+                    <div class="step-title">✅ 核对SKU</div>
+                    <div class="step-desc">点击"请核对准备运送的SKU"</div>
+                    <span class="tag tag-amazon">核对环节</span>
+                </div>
+            </div>
+            
+            <!-- 步骤7 -->
+            <div class="step">
+                <div class="step-number">7</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 查看页面左下角【准备发送的SKU】区域\n2. 确认所有要发的SKU都在列表中\n3. 检查数量是否准确\n\n⚠️ 这是最后确认机会，遗漏会导致断货！')">
+                    <div class="step-title">🔍 检查左下角SKU</div>
+                    <div class="step-desc">检查左下角"准备发送的SKU"列表</div>
+                    <span class="tag tag-amazon">二次确认</span>
+                </div>
+            </div>
+            
+            <!-- 步骤8 -->
+            <div class="step">
+                <div class="step-number">8</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n确认所有信息无误后，点击页面右下角【确认并继续】，进入承运人选择页面。')">
+                    <div class="step-title">➡️ 确认并继续</div>
+                    <div class="step-desc">点击右下角"确认并继续"</div>
+                    <span class="tag tag-amazon">流程推进</span>
+                </div>
+            </div>
+            
+            <!-- 步骤9 -->
+            <div class="step">
+                <div class="step-number">9</div>
+                <div class="step-content type-decision" onclick="alert('⚠️ 关键步骤说明：\n\n设置路径：\n1. 选择【小包裹快递】\n2. 选择【非亚马逊合作承运人】\n3. 日期选择：选最晚的可选日期（如2月28日）\n\n💡 为什么必须选靠后的日期？\n• 选了靠后的日期可以随时修改\n• 如果选2月5日，今天2月21日就无法修改\n• 无法修改会导致：删约 或 账户评分降低\n\n📌 后续操作：\n货物到港后，货代会告知实际送仓时间，届时再回来修改为准确日期。')">
+                    <div class="step-title">⚠️ 关键：选择送仓日期</div>
+                    <div class="step-desc">小包裹快递 → 非合作承运人 → <span class="highlight-text">选择靠后的最晚日期</span></div>
+                    <span class="tag tag-decision">关键决策</span>
+                    <span class="tag tag-decision">风险管控</span>
+                </div>
+            </div>
+            
+            <!-- 步骤10 -->
+            <div class="step">
+                <div class="step-number">10</div>
+                <div class="step-content type-decision" onclick="alert('详细操作：\n1. 选择【最小拆分（West地区）】\n2. 如果系统分配到PSC2或ABQ2，请拒绝并重新分配\n\n💡 拒绝方法：\n点击【更改货件配置】或联系客服调整')">
+                    <div class="step-title">🏭 选择仓库分配</div>
+                    <div class="step-desc">选择"最小拆分（West地区）"，<span class="highlight-text">拒绝PSC2和ABQ2</span></div>
+                    <span class="tag tag-decision">仓库选择</span>
+                </div>
+            </div>
+            
+            <!-- 步骤11 -->
+            <div class="step">
+                <div class="step-number">11</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n在承运人列表中选择【其他】\n（因使用自有货代，非亚马逊合作承运人）')">
+                    <div class="step-title">🚛 选择承运人</div>
+                    <div class="step-desc">承运人选"其他"</div>
+                    <span class="tag tag-amazon">承运人设置</span>
+                </div>
+            </div>
+            
+            <!-- 步骤12 -->
+            <div class="step">
+                <div class="step-number">12</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n1. 查看系统显示的费用预估\n2. 点击【接受费用并确认发货】\n\n💡 提示：选择非合作承运人通常无亚马逊运费。')">
+                    <div class="step-title">💰 接受费用并确认</div>
+                    <div class="step-desc">点击"接受费用并确认发货"</div>
+                    <span class="tag tag-amazon">费用确认</span>
+                </div>
+            </div>
+            
+            <!-- 步骤13 -->
+            <div class="step">
+                <div class="step-number">13</div>
+                <div class="step-content type-amazon" onclick="alert('详细操作：\n点击【继续输入追踪详情】，准备上传追踪编码。')">
+                    <div class="step-title">📝 继续输入追踪详情</div>
+                    <div class="step-desc">点击"继续输入追踪详情"</div>
+                    <span class="tag tag-amazon">追踪信息</span>
+                </div>
+            </div>
+            
+            <!-- 步骤14 -->
+            <div class="step">
+                <div class="step-number">14</div>
+                <div class="step-content type-amazon" onclick="alert('✅ 阶段性完成！\n\n操作方式：\n1. 手动逐个输入追踪编码\n2. 或下载模板批量上传（推荐）\n\n📌 完成后，亚马逊后台操作暂时结束，接下来去ERP系统操作。')">
+                    <div class="step-title">🏷️ 上传追踪编码</div>
+                    <div class="step-desc">上传追踪编码，可下载模板批量上传</div>
+                    <span class="tag tag-amazon">追踪编码</span>
+                </div>
+            </div>
+            
+            <!-- 阶段分隔 -->
+            <div class="phase-divider">
+                <span class="phase-label">🔄 切换至ERP系统</span>
+            </div>
+            
+            <!-- 步骤15 -->
+            <div class="step">
+                <div class="step-number">15</div>
+                <div class="step-content type-erp" onclick="alert('详细操作：\n1. 登录ERP系统\n2. 进入【FBA货件】板块\n3. 找到对应货件，手动更新货件单号\n（将在亚马逊后台生成的货件号同步到ERP）')">
+                    <div class="step-title">🔄 ERP更新货件单号</div>
+                    <div class="step-desc">去ERP的FBA货件板块，手动更新货件单号</div>
+                    <span class="tag tag-erp">货件同步</span>
+                </div>
+            </div>
+            
+            <!-- 步骤16 - 带网盘链接和提取码 -->
+            <div class="step step-16-special">
+                <div class="step-number">16</div>
+                <div class="step-content type-erp">
+                    <div class="step-title">🔗 关联货件（核心步骤）</div>
+                    <div class="step-desc">把采购单和货件单号关联起来（关联货件）</div>
+                    <div style="margin-top: 8px; font-size: 0.85em; color: #555; font-style: italic;">
+                        💡 深圳团队将采购单放在发货计划板块，需将采购单与货件单号关联
+                    </div>
+                    <span class="tag tag-erp">ERP操作</span>
+                    <span class="tag tag-erp">工具辅助</span>
+                    
+                    <!-- 工具和SOP面板 -->
+                    <div class="tools-container">
+                        <div class="tools-title">
+                            <span>📎</span>
+                            <span>辅助资源（点击使用）</span>
+                        </div>
+                        
+                        <!-- SOP链接 -->
+                        <a href="https://17homey-lark.feishu.cn/wiki/MNyawQvt3ih5Abkv6WTcm5CjnGc" target="_blank" class="sop-card">
+                            <div class="card-icon">📚</div>
+                            <div class="card-content">
+                                <div class="card-title">查看详细SOP文档</div>
+                                <div class="card-desc">飞书Wiki：完整的关联货件图文教程</div>
+                            </div>
+                            <div class="card-arrow">↗️</div>
+                        </a>
+                        
+                        <!-- 工具下载 - 百度网盘链接（含提取码） -->
+                        <a href="https://pan.baidu.com/s/1u57r52QaNL3F649u1WpsJQ?pwd=yicz" target="_blank" class="tool-card">
+                            <div class="card-icon">🛠️</div>
+                            <div class="card-content">
+                                <div class="card-title">
+                                    关联货件自动化工具
+                                    <span class="pwd-tag">提取码:yicz</span>
+                                </div>
+                                <div class="card-desc">点击跳转百度网盘下载exe工具</div>
+                            </div>
+                            <div class="card-arrow">⬇️</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 步骤17 -->
+            <div class="step">
+                <div class="step-number">17</div>
+                <div class="step-content type-erp" onclick="alert('详细操作：\n1. 进入【FBA货件】页面\n2. 点击【生成发货单】\n3. 务必填写备注，格式：\n   【2/5船期-普船拼柜】\n   【2/20船期-快船整柜】\n\n⚠️ 备注用于后续跟踪船期，必须填写！')">
+                    <div class="step-title">📄 生成发货单</div>
+                    <div class="step-desc">生成发货单，写备注如：【2/5船期-普船拼柜】，再点击“确认”</div>
+                    <span class="tag tag-erp">发货单</span>
+                </div>
+            </div>
+            
+            <!-- 步骤18 -->
+            <div class="step">
+                <div class="step-number">18</div>
+                <div class="step-content type-erp" onclick="alert('最后一步 - 闭环管理：\n\n1. 等待货物到港\n2. 货代告知具体送仓时间\n3. 返回【亚马逊后台】\n4. 找到对应货件，将之前选择的靠后日期，修改为货代告知的实际日期\n\n📅 关于日期：\n亚马逊日期为周范围（周日-周六），选择包含送仓日期的那一周即可。\n\n🎉 完成！送仓日期到了，产品就会入库。')">
+                    <div class="step-title">✅ 等待并修改送仓日期</div>
+                    <div class="step-desc">货物到港后，根据货代通知修改亚马逊后台日期</div>
+                    <span class="tag tag-erp">闭环管理</span>
+                </div>
+            </div>
+            
+            <!-- 结束标识 -->
+            <div class="phase-divider" style="margin-top: 60px;">
+                <span class="phase-label" style="background: #27ae60;">🎉 流程结束，等待入库</span>
+            </div>
+        </div>
+        
+        <div class="footer-notice">
+            <div>亚马逊FBA发货SOP | 最后更新：2026-02-21</div>
+        </div>
+    </div>
+</body>
+</html>
